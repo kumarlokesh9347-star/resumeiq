@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Resume Report | ResumeIQ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="/" aria-label="ResumeIQ home">
+                <span class="brand-mark">R</span>
+                <span>Resume<span>IQ</span></span>
+            </a>
+            <a class="header-link" href="/">Analyze another resume</a>
+        </div>
+    </header>
+
+    <main class="results-main">
+        <section class="container results-intro">
+            <div class="report-heading-row">
+                <div>
+                    <div class="eyebrow">Your personalized report</div>
+                    <h1>Resume analysis <span>complete.</span></h1>
+                    <p>Review your role match and focus your next steps on the skills employers are looking for.</p>
+                </div>
+                <div class="report-ready">
+                    <span class="report-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12 3 3 7-7"/><circle cx="12" cy="12" r="9"/></svg></span>
+                    <div><strong>Report ready</strong><small>Resume successfully scanned</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container report-overview">
+            <article class="overview-card overview-primary">
+                <div class="overview-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6"/></svg></div>
+                <div><small>Career paths reviewed</small><strong>{{ role_results|length }}</strong><span>Role match analysis</span></div>
+            </article>
+            <article class="overview-card">
+                <div class="overview-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+                <div><small>Detected skills</small><strong>{{ detected_skills|length }}</strong><span>Found in your resume</span></div>
+            </article>
+            <article class="overview-card">
+                <div class="overview-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+                <div><small>Improvement areas</small><strong>Ready</strong><span>Personalized skill gaps</span></div>
+            </article>
+        </section>
+
+        <section class="container results-layout">
+            <div class="results-content">
+                <div class="section-title-row">
+                    <div>
+                        <p class="section-kicker">Career alignment</p>
+                        <h2>Role match scores</h2>
+                    </div>
+                    <span class="section-badge">{{ role_results|length }} role{% if role_results|length != 1 %}s{% endif %} analyzed</span>
+                </div>
+
+                <div class="role-grid">
+                    {% for role, data in role_results.items() %}
+                    <article class="role-card">
+                        <div class="role-card-top">
+                            <div>
+                                <p class="role-label">Potential fit</p>
+                                <h3>{{ role }}</h3>
+                            </div>
+                            <div class="score-ring" style="--score: {{ data.score }};">
+                                <div>
+                                    <strong>{{ data.score }}</strong>
+                                    <span>%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="progress-track" aria-label="{{ role }} match score: {{ data.score }}%">
+                            <span style="width: {{ data.score }}%"></span>
+                        </div>
+
+                        <div class="skill-gap">
+                            <h4>Skills to strengthen</h4>
+                            {% if data.missing %}
+                            <div class="skill-tags">
+                                {% for skill in data.missing %}
+                                <span>{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <p class="success-message">Great coverage. Your resume includes the core skills for this role.</p>
+                            {% endif %}
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <aside class="results-sidebar">
+                <div class="next-steps-card">
+                    <p class="section-kicker">Recommended action plan</p>
+                    <h3>Your next steps</h3>
+                    <div class="next-step"><span>1</span><p>Choose the career path with your strongest role score.</p></div>
+                    <div class="next-step"><span>2</span><p>Prioritize the missing skills listed in its report card.</p></div>
+                    <div class="next-step"><span>3</span><p>Add projects that make those skills visible to recruiters.</p></div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="aside-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M15.1 14c1.2-.9 1.9-2.3 1.9-4a5 5 0 0 0-10 0c0 1.7.8 3.2 2 4.1.6.5 1 1.1 1 1.9h5c0-.8.4-1.5 1.1-2Z"/></svg>
+                    </div>
+                    <h3>How to use this report</h3>
+                    <p>Start with your best-matched role, then improve the missing skills listed under it. Add relevant projects or experience to make those skills visible.</p>
+                </div>
+
+                <div class="detected-card">
+                    <p class="section-kicker">Resume scan</p>
+                    <h3>Detected skills</h3>
+                    {% if detected_skills %}
+                    <div class="skill-tags detected-tags">
+                        {% for skill in detected_skills %}
+                        <span>{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="empty-state">No additional skills were detected in this scan.</p>
+                    {% endif %}
+                </div>
+
+                <a class="secondary-button" href="/">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 12-14 0m5 5-5-5 5-5"/></svg>
+                    Analyze another resume
+                </a>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <a class="brand" href="/" aria-label="ResumeIQ home">
+                <span class="brand-mark">R</span>
+                <span>Resume<span>IQ</span></span>
+            </a>
+            <p>Build a stronger resume. Land the right role.</p>
+        </div>
+    </footer>
+</body>
+</html>

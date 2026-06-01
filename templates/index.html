@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeIQ | Resume Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="/" aria-label="ResumeIQ home">
+                <span class="brand-mark">R</span>
+                <span>Resume<span>IQ</span></span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#analyze">Analyze resume</a>
+            </nav>
+            <div class="nav-actions">
+                <div class="header-status">
+                    <span class="status-dot"></span>
+                    Engine online
+                </div>
+                <a class="nav-button" href="#analyze">Get started</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero container">
+            <div class="hero-copy">
+                <div class="eyebrow"><span>New</span> Smart resume intelligence</div>
+                <h1>Turn your resume into a <span>career advantage.</span></h1>
+                <p class="hero-description">
+                    See where your profile stands, discover your strongest career matches,
+                    and identify the skills that can unlock your next opportunity.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="primary-button hero-button" href="#analyze">
+                        Analyze your resume
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                    </a>
+                    <a class="text-button" href="#how-it-works">
+                        See how it works
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                    </a>
+                </div>
+
+                <div class="hero-proof">
+                    <div class="proof-avatars" aria-hidden="true">
+                        <span>AK</span>
+                        <span>RM</span>
+                        <span>SP</span>
+                        <span>+</span>
+                    </div>
+                    <div>
+                        <div class="stars">★★★★★</div>
+                        <p>Built to help ambitious candidates apply with clarity.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="dashboard-preview">
+                    <div class="preview-toolbar">
+                        <div class="preview-title">
+                            <span class="preview-logo">R</span>
+                            <div>
+                                <strong>Resume report</strong>
+                                <small>Analysis overview</small>
+                            </div>
+                        </div>
+                        <span class="preview-menu">•••</span>
+                    </div>
+                    <div class="preview-body">
+                        <div class="preview-score-row">
+                            <div class="large-score-ring">
+                                <div><strong>82</strong><span>%</span></div>
+                            </div>
+                            <div>
+                                <span class="preview-overline">Top career match</span>
+                                <h3>Backend Developer</h3>
+                                <p>Your technical profile shows strong alignment.</p>
+                            </div>
+                        </div>
+                        <div class="preview-divider"></div>
+                        <div class="preview-grid">
+                            <div class="mini-stat"><small>Skills found</small><strong>12</strong><span>Strong foundation</span></div>
+                            <div class="mini-stat"><small>Role matches</small><strong>04</strong><span>Career paths</span></div>
+                        </div>
+                        <div class="preview-skills">
+                            <div><span>Skills recognized</span><small>Profile coverage</small></div>
+                            <div class="skill-tags"><span>Python</span><span>Flask</span><span>SQL</span><span>Git</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-card floating-top">
+                    <span class="floating-icon success">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12 3 3 7-7"/><circle cx="12" cy="12" r="9"/></svg>
+                    </span>
+                    <div><strong>Scan complete</strong><small>Resume insights ready</small></div>
+                </div>
+                <div class="floating-card floating-bottom">
+                    <span class="floating-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6"/></svg>
+                    </span>
+                    <div><strong>+34%</strong><small>Stronger positioning</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="metrics-strip">
+            <div class="container metrics-grid">
+                <div><strong>4</strong><span>Career paths analyzed</span></div>
+                <div><strong>20+</strong><span>Technical skills mapped</span></div>
+                <div><strong>&lt; 10s</strong><span>Average analysis time</span></div>
+                <div><strong>100%</strong><span>Private document handling</span></div>
+            </div>
+        </section>
+
+        <section class="section container" id="features">
+            <div class="section-heading centered-heading">
+                <div class="eyebrow">Designed for better applications</div>
+                <h2>Know exactly where you stand.</h2>
+                <p>Get a focused view of your resume so you can improve the details that matter most.</p>
+            </div>
+            <div class="feature-card-grid">
+                <article class="feature-card">
+                    <span class="feature-card-icon blue-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6"/></svg>
+                    </span>
+                    <h3>Role match scoring</h3>
+                    <p>Compare your resume against relevant career paths and quickly find your strongest direction.</p>
+                    <span class="feature-link">Career alignment <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-card-icon purple-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+                    </span>
+                    <h3>Skill gap discovery</h3>
+                    <p>See which technologies and competencies are missing so your learning plan stays practical.</p>
+                    <span class="feature-link">Focused improvements <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-card-icon teal-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5 10.5 15 16 9"/><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/></svg>
+                    </span>
+                    <h3>Private analysis</h3>
+                    <p>Your resume is processed only to generate your report, with a clear and simple upload flow.</p>
+                    <span class="feature-link">Secure by design <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+                </article>
+            </div>
+        </section>
+
+        <section class="process-section" id="how-it-works">
+            <div class="container">
+                <div class="section-heading centered-heading">
+                    <div class="eyebrow">Simple workflow</div>
+                    <h2>Useful insights in three steps.</h2>
+                    <p>No complicated forms. Upload your resume and get a report you can act on immediately.</p>
+                </div>
+                <div class="process-grid">
+                    <article class="process-item">
+                        <span class="step-number">01</span>
+                        <div class="process-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></div>
+                        <h3>Upload your resume</h3>
+                        <p>Select your latest resume in PDF format.</p>
+                    </article>
+                    <article class="process-item">
+                        <span class="step-number">02</span>
+                        <div class="process-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="M16 3h5v5"/></svg></div>
+                        <h3>Run the analysis</h3>
+                        <p>Your skills are matched against key career paths.</p>
+                    </article>
+                    <article class="process-item">
+                        <span class="step-number">03</span>
+                        <div class="process-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6"/></svg></div>
+                        <h3>Improve with clarity</h3>
+                        <p>Use your report to target the right next steps.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="analyze-section" id="analyze">
+            <div class="container analyze-grid">
+                <div class="analyze-copy">
+                    <div class="eyebrow">Start your analysis</div>
+                    <h2>A stronger application starts with the right insight.</h2>
+                    <p>Upload your current resume to uncover career matches and improvement opportunities in seconds.</p>
+                    <div class="security-points">
+                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12 3 3 7-7"/><circle cx="12" cy="12" r="9"/></svg> PDF format supported</span>
+                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12 3 3 7-7"/><circle cx="12" cy="12" r="9"/></svg> No account required</span>
+                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12 3 3 7-7"/><circle cx="12" cy="12" r="9"/></svg> Instant personalized report</span>
+                    </div>
+                </div>
+
+                <div class="upload-card">
+                <div class="card-heading">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5M9 13h6M9 17h6M9 9h1"/></svg>
+                    </div>
+                    <div>
+                        <h2>Analyze your resume</h2>
+                        <p>Get your personalized report in seconds.</p>
+                    </div>
+                </div>
+
+                <form action="/analyzer" method="POST" enctype="multipart/form-data">
+                    <label class="upload-zone" for="resume">
+                        <span class="upload-illustration">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+                        </span>
+                        <strong id="upload-title">Drop your resume here</strong>
+                        <span id="upload-subtitle">or click to browse your files</span>
+                        <small>PDF format only</small>
+                    </label>
+                    <input class="file-input" id="resume" type="file" name="resume" accept=".pdf,application/pdf" required>
+
+                    <button class="primary-button" type="submit">
+                        Analyze my resume
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                    </button>
+                </form>
+
+                <p class="privacy-note">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="11" x="5" y="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                    Your resume is handled securely and privately.
+                </p>
+            </div>
+            </div>
+        </section>
+
+        <section class="trust-strip">
+            <div class="container trust-content">
+                <p>Built for candidates pursuing roles in</p>
+                <div class="role-tags">
+                    <span>Python Development</span>
+                    <span>Backend Engineering</span>
+                    <span>Data Analytics</span>
+                    <span>Machine Learning</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <a class="brand" href="/" aria-label="ResumeIQ home">
+                <span class="brand-mark">R</span>
+                <span>Resume<span>IQ</span></span>
+            </a>
+            <p>Build a stronger resume. Land the right role.</p>
+        </div>
+    </footer>
+
+    <script>
+        const resumeInput = document.getElementById("resume");
+        const uploadTitle = document.getElementById("upload-title");
+        const uploadSubtitle = document.getElementById("upload-subtitle");
+
+        resumeInput.addEventListener("change", function () {
+            if (this.files.length) {
+                uploadTitle.textContent = this.files[0].name;
+                uploadSubtitle.textContent = "PDF selected and ready to analyze";
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+            link.addEventListener("click", function (event) {
+                const target = document.querySelector(this.getAttribute("href"));
+                if (target) {
+                    event.preventDefault();
+                    target.scrollIntoView({ behavior: "smooth" });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
